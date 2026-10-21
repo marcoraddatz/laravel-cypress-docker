@@ -47,7 +47,7 @@ echo "Building multi-architecture images..."
 echo "- Tag: latest (${LATEST_IMAGE_NAME})"
 echo "- Tag: ${SHORT_TAG} (${SHORT_TAG_IMAGE_NAME})"
 
-docker buildx build --platform linux/amd64,linux/arm64 \
+docker buildx build --pull --no-cache --platform linux/amd64,linux/arm64 \
   --build-arg PHP_VERSION="$PHP_VERSION" \
   --build-arg NODE_VERSION="$NODE_VERSION" \
   --build-arg MYSQL_VERSION="$MYSQL_VERSION" \
