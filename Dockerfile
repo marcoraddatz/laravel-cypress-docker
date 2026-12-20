@@ -39,9 +39,19 @@ RUN set -eu; \
     browser=google-chrome; \
     if [ "$TARGETARCH" = arm64 ]; then browser=chromium; fi; \
     ln -s "$(command -v "$browser")" "$PUPPETEER_EXECUTABLE_PATH"; \
-    "$PUPPETEER_EXECUTABLE_PATH" --version; \
+    version=$("$PUPPETEER_EXECUTABLE_PATH" --version); \
+    echo "$version"; \
+    major=$(echo "$version" | sed -E 's/^[^0-9]*([0-9]+)\..*/\1/'); \
+    case "$major" in \
+      156) puppeteer=25.16.0 ;; \
+      157) puppeteer=25.18.0 ;; \
+      158) puppeteer=26.0.0 ;; \
+      159) puppeteer=26.1.0 ;; \
+      160) puppeteer=26.2.0 ;; \
+      *) echo "Map $version using https://pptr.dev/supported-browsers" >&2; exit 1 ;; \
+    esac; \
     firefox --version; \
-    PUPPETEER_SKIP_DOWNLOAD=true npm install --global puppeteer@latest
+    PUPPETEER_SKIP_DOWNLOAD=true npm install --global "puppeteer@$puppeteer"
 
 ARG PHP_VERSION=8.6
 ENV PHP_VERSION=${PHP_VERSION}

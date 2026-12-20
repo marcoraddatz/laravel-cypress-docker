@@ -2,6 +2,8 @@
 
 Run Laravel and Cypress on Linux AMD64 or ARM64. The image includes Composer, npm, Firefox and Puppeteer. Browsershot uses Google Chrome on AMD64 and Debian Chromium on ARM64 via `PUPPETEER_EXECUTABLE_PATH`.
 
+The Dockerfile pins Puppeteer by Chrome or Chromium major using the [supported browser table](https://pptr.dev/supported-browsers). When a new browser major appears, update the mapping before publishing.
+
 ## Image tags
 
 The workflow builds these combinations. Check [Docker Hub](https://hub.docker.com/r/marcoraddatz/laravel-cypress-docker/tags) for published tags. Older tags may contain a different Node.js version than their name suggests. Pull a fresh image after the first corrected release.
@@ -38,7 +40,11 @@ To publish a versioned tag, use `docker login` and a builder supporting both arc
 
 Pull requests build both architectures without publishing. Main branch builds publish after checking the PHP series, minimum patch and Node major in each image. Scheduled builds bypass the cache weekly. Configure MySQL separately as a service.
 
+CI publishes to the namespace of the Docker Hub login (`DOCKER_HUB_USERNAME`). For a bot publishing to another account or organization, set the Actions repository variable `DOCKER_HUB_NAMESPACE` to the target namespace and grant the login push access.
+
 ## Example GitHub workflow
+
+Include Cypress in your project's dev dependencies and lockfile. The explicit install after `npm ci` downloads the matching binary if it is missing from the job's cache, even when the image includes a different version.
 
 ```yml
 name: Continuous Integration
@@ -69,8 +75,10 @@ jobs:
           composer -V
           composer install --prefer-dist --no-ansi --no-interaction --no-progress
 
-      - name: Install NPM dependencies
-        run: npm ci
+      - name: Install dependencies and the project's Cypress binary
+        run: |
+          npm ci
+          npx cypress install
 
       - name: Compile NPM
         run: npm run build

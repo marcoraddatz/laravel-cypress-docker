@@ -62,6 +62,8 @@ jobs:
 
       - name: Build both architectures and publish only from main
         uses: docker/build-push-action@v7
+        env:
+          IMAGE: ${{ env.PUBLISH == 'true' && (vars.DOCKER_HUB_NAMESPACE || secrets.DOCKER_HUB_USERNAME) || 'local' }}/laravel-cypress-docker
         with:
           context: .
           platforms: linux/amd64,linux/arm64
@@ -71,8 +73,8 @@ jobs:
             PHP_VERSION=${{ matrix.php }}
             NODE_VERSION=${{ matrix.node }}
           tags: |
-            marcoraddatz/laravel-cypress-docker:php${{ matrix.php }}-node${{ matrix.node }}
-            ${{ matrix.php == '8.6' && matrix.node == '26' && 'marcoraddatz/laravel-cypress-docker:latest' || '' }}
+            ${{ env.IMAGE }}:php${{ matrix.php }}-node${{ matrix.node }}
+            ${{ matrix.php == '8.6' && matrix.node == '26' && format('{0}:latest', env.IMAGE) || '' }}
           no-cache: ${{ github.event_name == 'schedule' || inputs.force_rebuild == true }}
           cache-from: type=gha,scope=php${{ matrix.php }}-node${{ matrix.node }}
           cache-to: type=gha,scope=php${{ matrix.php }}-node${{ matrix.node }},mode=min,ignore-error=true
