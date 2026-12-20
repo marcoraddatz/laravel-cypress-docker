@@ -6,13 +6,11 @@
 FROM cypress/included:latest
 
 # Define build arguments with default values from environment variables
-ARG NODE_VERSION=${NODE_VERSION:-22.17.0}
-ARG PHP_VERSION=${PHP_VERSION:-8.3}
+ARG PHP_VERSION=${PHP_VERSION:-8.6}
 ARG MYSQL_VERSION=${MYSQL_VERSION:-8.0}
 
 # Set environment variables from build arguments
-ENV NODE_VERSION=${NODE_VERSION} \
-    PHP_VERSION=${PHP_VERSION} \
+ENV PHP_VERSION=${PHP_VERSION} \
     MYSQL_VERSION=${MYSQL_VERSION}
 
 USER root
@@ -76,7 +74,7 @@ RUN apt-get update -qq && \
   php${PHP_VERSION}-tidy \
   php${PHP_VERSION}-xdebug \
   php${PHP_VERSION}-zip \
-  && php -r '$minimumVersions = ["8.2" => "8.2.35", "8.3" => "8.3.36", "8.4" => "8.4.27", "8.5" => "8.5.12"]; $series = PHP_MAJOR_VERSION . "." . PHP_MINOR_VERSION; exit(isset($minimumVersions[$series]) && version_compare(PHP_VERSION, $minimumVersions[$series], ">=") ? 0 : 1);' \
+  && php -r '$minimumVersions = ["8.2" => "8.2.37", "8.3" => "8.3.38", "8.4" => "8.4.29", "8.5" => "8.5.14", "8.6" => "8.6.1"]; $series = PHP_MAJOR_VERSION . "." . PHP_MINOR_VERSION; exit(isset($minimumVersions[$series]) && version_compare(PHP_VERSION, $minimumVersions[$series], ">=") ? 0 : 1);' \
   && php -m \
   && php -v \
   && apt-get clean \

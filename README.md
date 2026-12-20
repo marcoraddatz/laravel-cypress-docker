@@ -9,24 +9,24 @@ It's a complete image with all operating system dependencies for Cypress, Chrome
 
 The following PHP and Node.js combinations are available on [Docker Hub](https://hub.docker.com/r/marcoraddatz/laravel-cypress-docker/tags):
 
-| PHP Version | Node 24 | Node 22 | Node 20 |
+| PHP Version | Node 26 | Node 24 | Node 22 |
 |-------------|---------|---------|---------|
-| **PHP 8.5** | `php8.5-node24` | `php8.5-node22` | `php8.5-node20` |
-| **PHP 8.4** | `php8.4-node24` | `php8.4-node22` | `php8.4-node20` |
-| **PHP 8.3** | `php8.3-node24` | `php8.3-node22` | `php8.3-node20` |
-| **PHP 8.2** | `php8.2-node24` | `php8.2-node22` | `php8.2-node20` |
+| **PHP 8.6** | `php8.6-node26` | `php8.6-node24` | `php8.6-node22` |
+| **PHP 8.5** | `php8.5-node26` | `php8.5-node24` | `php8.5-node22` |
+| **PHP 8.4** | `php8.4-node26` | `php8.4-node24` | `php8.4-node22` |
+| **PHP 8.3** | `php8.3-node26` | `php8.3-node24` | `php8.3-node22` |
 
 ### Usage Examples
 
 ```bash
-# Use latest (PHP 8.5 + Node 24)
+# Use latest (PHP 8.6 + Node 26)
 docker pull marcoraddatz/laravel-cypress-docker:latest
 
 # Use specific PHP/Node combination
-docker pull marcoraddatz/laravel-cypress-docker:php8.3-node22
+docker pull marcoraddatz/laravel-cypress-docker:php8.6-node26
 
 # Use in Docker Compose
-image: marcoraddatz/laravel-cypress-docker:php8.3-node22
+image: marcoraddatz/laravel-cypress-docker:php8.6-node26
 ```
 
 ### Features Included
@@ -35,15 +35,14 @@ image: marcoraddatz/laravel-cypress-docker:php8.3-node22
 - **Browsershot Support**: Full Puppeteer v24+ and Chrome setup for PDF generation
 - **Testing Stack**: Cypress, Chrome, Firefox browsers
 - **Multi-platform**: AMD64 and ARM64 support
-- **Configurable Versions**: PHP, Node.js, and MySQL versions can be set via environment variables
+- **Configurable Versions**: PHP and MySQL versions can be set via build arguments; Node.js follows the Cypress base image
 
 ## Configuration
 
 You can customize the versions by modifying the `.env` file:
 
 ```bash
-PHP_VERSION=8.3      # PHP version (8.2, 8.3, 8.4, 8.5)
-NODE_VERSION=22.17.0 # Node.js version
+PHP_VERSION=8.6      # PHP version (8.3, 8.4, 8.5, 8.6)
 MYSQL_VERSION=8.0    # MySQL version (used in CI examples)
 ```
 
@@ -72,7 +71,7 @@ jobs:
           MYSQL_ROOT_PASSWORD: root
         options: --health-cmd="mysqladmin ping" --health-interval=10s --health-timeout=5s --health-retries=3
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v6
 
       - name: Install Composer dependencies
         run: |
